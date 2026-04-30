@@ -1,7 +1,6 @@
 require("dotenv").config();
 const { Pool } = require("pg");
 
-// Dev config (local postgres)
 const devConfig = {
   host: process.env.PGHOST,
   port: process.env.PGPORT,
