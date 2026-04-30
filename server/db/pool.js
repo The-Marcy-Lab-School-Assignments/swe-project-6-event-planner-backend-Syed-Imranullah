@@ -1,5 +1,5 @@
-require("dotenv").config();
-const { Pool } = require("pg");
+require('dotenv').config(); 
+const { Pool } = require('pg');
 
 const devConfig = {
   host: process.env.PGHOST,
@@ -10,12 +10,12 @@ const devConfig = {
 };
 
 const prodConfig = {
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.PG_CONNECTION_STRING,
   ssl: { rejectUnauthorized: false },
 };
 
 const pool = new Pool(
-  process.env.DATABASE_URL ? prodConfig : devConfig
+  process.env.PG_CONNECTION_STRING ? prodConfig : devConfig
 );
 
 module.exports = pool;
